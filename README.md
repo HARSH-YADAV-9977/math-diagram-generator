@@ -1,5 +1,7 @@
 # 📐 AI Math Diagram Generator (Hybrid Architecture)
 
+**🌍 Live Demo:** [https://math-diagram-generator.vercel.app/](https://math-diagram-generator.vercel.app/)
+
 A production-grade React and Node.js application that uses Google's Gemini AI to dynamically generate and render mathematical and geometric diagrams from natural language prompts.
 
 ## 🌟 Core Features & Visual Showcase
