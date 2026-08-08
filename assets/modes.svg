@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="100%" height="100%" style="background-color: #0f172a; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="pistonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    
+    <linearGradient id="rodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <linearGradient id="crankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Markers for Vectors -->
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+    </marker>
+
+    <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4" />
+    </marker>
+
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+    </marker>
+
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+    </marker>
+
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a855f7" />
+    </marker>
+
+    <!-- Hatch pattern for cylinder wall -->
+    <pattern id="hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#475569" stroke-width="2" />
+    </pattern>
+  </defs>
+
+  <!-- TITLE -->
+  <text x="500" y="32" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700" letter-spacing="1">
+    VERTICAL PETROL ENGINE MECHANISM &amp; FORCE ANALYSIS
+  </text>
+
+  <!-- ================= LEFT ENGINE DIAGRAM ================= -->
+  <g transform="translate(10, 20)">
+    <!-- Engine Centerline -->
+    <line x1="260" y1="50" x2="260" y2="580" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,6" />
+
+    <!-- Cylinder Hatch Outer Blocks -->
+    <rect x="170" y="70" width="25" height="240" fill="url(#hatch)" />
+    <rect x="325" y="70" width="25" height="240" fill="url(#hatch)" />
+
+    <!-- Inner Cylinder Walls -->
+    <line x1="195" y1="70" x2="195" y2="310" stroke="#cbd5e1" stroke-width="4" />
+    <line x1="325" y1="70" x2="325" y2="310" stroke="#cbd5e1" stroke-width="4" />
+
+    <!-- Top Cylinder Head Cover -->
+    <path d="M 170 70 L 350 70" stroke="#cbd5e1" stroke-width="4" />
+
+    <!-- Crank Circle Trajectory -->
+    <circle cx="260" cy="490" r="70" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4" />
+
+    <!-- Crank Shaft Axis / Main Bearing -->
+    <circle cx="260" cy="490" r="14" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+    <circle cx="260" cy="490" r="4" fill="#cbd5e1" />
+
+    <!-- CALCULATED POINTS:
+         O = (260, 490)
+         Crank radius r = 70px (represents 60 mm)
+         Angle theta = 20 deg clockwise from top vertical (-90 deg in standard SVG)
+         A_x = 260 + 70 * sin(20°) = 260 + 23.94 = 283.94
+         A_y = 490 - 70 * cos(20°) = 490 - 65.78 = 424.22
+         Piston Pin P:
+         x_P = 260
+         l = 291.67 px (represents 250 mm)
+         y_P = 424.22 - sqrt(291.67^2 - 23.94^2) = 424.22 - 290.69 = 133.53
+    -->
+
+    <!-- Crank Arm (O to A) -->
+    <line x1="260" y1="490" x2="283.94" y2="424.22" stroke="url(#crankGrad)" stroke-width="10" stroke-linecap="round" />
+    <circle cx="283.94" cy="424.22" r="7" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2" />
+
+    <!-- Connecting Rod (P to A) -->
+    <line x1="260" y1="133.53" x2="283.94" y2="424.22" stroke="url(#rodGrad)" stroke-width="8" stroke-linecap="round" />
+
+    <!-- Piston Body -->
+    <rect x="200" y="100" width="120" height="70" rx="4" fill="url(#pistonGrad)" stroke="#94a3b8" stroke-width="2" />
+    <!-- Piston Rings -->
+    <line x1="200" y1="112" x2="320" y2="112" stroke="#334155" stroke-width="2" />
+    <line x1="200" y1="120" x2="320" y2="120" stroke="#334155" stroke-width="2" />
+    <line x1="200" y1="128" x2="320" y2="128" stroke="#334155" stroke-width="2" />
+
+    <!-- Gudgeon Pin (P) -->
+    <circle cx="260" cy="133.53" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2" />
+
+    <!-- Angles Visualization -->
+    <!-- Crank Angle theta = 20 deg at O -->
+    <path d="M 260 430 A 60 60 0 0 1 280.5 433.5" fill="none" stroke="#f43f5e" stroke-width="2" />
+    <text x="272" y="420" fill="#f43f5e" font-size="13" font-weight="bold">θ=20°</text>
+
+    <!-- Connecting Rod Angle phi = 4.71 deg at P -->
+    <path d="M 260 180 A 46 46 0 0 0 263.8 179.8" fill="none" stroke="#f59e0b" stroke-width="2" />
+    <text x="268" y="195" fill="#f59e0b" font-size="12" font-weight="bold">φ=4.71°</text>
+
+    <!-- Dimension Labels on Mechanism -->
+    <text x="140" y="460" fill="#94a3b8" font-size="12">r = 60 mm</text>
+    <text x="300" y="280" fill="#94a3b8" font-size="12">l = 250 mm</text>
+
+    <!-- ================= FORCE VECTORS ON PISTON ================= -->
+    <!-- 1. Gas Force F_g (Downwards) -->
+    <line x1="240" y1="75" x2="240" y2="125" stroke="#ef4444" stroke-width="3" marker-end="url(#arrowDown)" />
+    <text x="125" y="95" fill="#ef4444" font-size="12" font-weight="bold">F<tspan font-size="9" stroke-width="0">g</tspan> = 5498 N</text>
+
+    <!-- 2. Inertia Force F_i (Upwards) -->
+    <line x1="280" y1="125" x2="280" y2="75" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowUp)" />
+    <text x="288" y="90" fill="#06b6d4" font-size="12" font-weight="bold">F<tspan font-size="9">i</tspan> = 3252.6 N</text>
+
+    <!-- 3. Side Thrust F_N (Leftward onto cylinder wall) -->
+    <line x1="260" y1="133.53" x2="198" y2="133.53" stroke="#a855f7" stroke-width="3" marker-end="url(#arrowPurple)" />
+    <text x="110" y="148" fill="#a855f7" font-size="12" font-weight="bold">F<tspan font-size="9">N</tspan> = 186 N</text>
+
+    <!-- 4. Resultant Force on Gudgeon Pin F_Q (Along connecting rod) -->
+    <line x1="260" y1="133.53" x2="274" y2="300" stroke="#10b981" stroke-width="3" stroke-dasharray="4,2" marker-end="url(#arrowGreen)" />
+    <text x="280" y="230" fill="#10b981" font-size="13" font-weight="bold">F<tspan font-size="9">Q</tspan> = 2264 N</text>
+
+    <!-- Labels for Dead Centres -->
+    <line x1="180" y1="128.3" x2="210" y2="128.3" stroke="#64748b" stroke-width="1" stroke-dasharray="2,2" />
+    <text x="145" y="132" fill="#64748b" font-size="10">TDC</text>
+  </g>
+
+  <!-- ================= RIGHT PANEL: STEP-BY-STEP CALCULATION ================= -->
+  <g transform="translate(430, 60)">
+    <!-- Card Outer Frame -->
+    <rect x="0" y="0" width="540" height="580" rx="12" fill="url(#cardBg)" stroke="#334155" stroke-width="2" />
+
+    <!-- Card Header -->
+    <path d="M 0 0 L 540 0 L 540 45 L 0 45 Z" fill="#1e293b" rx="12" />
+    <text x="20" y="28" fill="#38bdf8" font-size="16" font-weight="700">STEP-BY-STEP MATHEMATICAL SOLUTION</text>
+
+    <g transform="translate(20, 65)" font-size="13" fill="#e2e8f0">
+      
+      <!-- Input Data -->
+      <text x="0" y="0" font-weight="700" fill="#f59e0b" font-size="14">Given Data:</text>
+      <text x="0" y="20" fill="#94a3b8">
+        d = 0.1 m | stroke L = 0.12 m ⇒ r = 0.06 m | l = 0.25 m | m = 1.1 kg
+      </text>
+      <text x="0" y="38" fill="#94a3b8">
+        N = 2000 rpm ⇒ ω = (2π × 2000)/60 = <tspan fill="#e2e8f0" font-weight="600">209.44 rad/s</tspan>
+      </text>
+      <text x="0" y="56" fill="#94a3b8">
+        p = 700 kN/m² | θ = 20° | n = l/r = 0.25 / 0.06 = <tspan fill="#e2e8f0" font-weight="600">4.1667</tspan>
+      </text>
+
+      <line x1="0" y1="70" x2="500" y2="70" stroke="#334155" stroke-width="1" />
+
+      <!-- Preliminary Calculations -->
+      <text x="0" y="90" font-weight="700" fill="#38bdf8">Geometry &amp; Intermediate Calculations:</text>
+      <text x="0" y="110">
+        • Cylinder Area A = (π/4) × (0.1)² = <tspan font-weight="600" fill="#f8fafc">7.854 × 10⁻³ m²</tspan>
+      </text>
+      <text x="0" y="128">
+        • Gas Force F<tspan font-size="10">g</tspan> = p × A = 700 × 10³ × 7.854 × 10⁻³ = <tspan font-weight="700" fill="#ef4444">5498 N</tspan>
+      </text>
+      <text x="0" y="146">
+        • Inertia Force F<tspan font-size="10">i</tspan> = m·ω²·r [cos θ + (cos 2θ)/n]
+      </text>
+      <text x="16" y="164" fill="#cbd5e1">
+        = 1.1 × (209.44)² × 0.06 × [cos(20°) + cos(40°)/4.1667] = <tspan font-weight="700" fill="#06b6d4">3252.6 N</tspan>
+      </text>
+      <text x="0" y="182">
+        • Piston Weight W = m·g = 1.1 × 9.81 = <tspan font-weight="600" fill="#f8fafc">10.8 N</tspan>
+      </text>
+      <text x="0" y="200">
+        • Con-Rod Angle sin φ = sin(20°)/4.1667 = 0.08208 ⇒ <tspan font-weight="700" fill="#f59e0b">φ = 4.71°</tspan>
+      </text>
+
+      <line x1="0" y1="215" x2="500" y2="215" stroke="#334155" stroke-width="1" />
+
+      <!-- Final Answers Box -->
+      <text x="0" y="235" font-weight="700" fill="#10b981" font-size="15">FINAL ANSWERS:</text>
+
+      <!-- Answer 1 -->
+      <rect x="0" y="248" width="500" height="50" rx="6" fill="#0f172a" stroke="#334155" />
+      <text x="12" y="268" font-weight="700" fill="#38bdf8">1. Net Force on Piston (F):</text>
+      <text x="12" y="286" fill="#f8fafc">
+        F = F<tspan font-size="10">g</tspan> - F<tspan font-size="10">i</tspan> + W = 5498 - 3252.6 + 10.8 = <tspan font-weight="800" fill="#4ade80" font-size="14">2256 N</tspan> (downwards)
+      </text>
+
+      <!-- Answer 2 -->
+      <rect x="0" y="306" width="500" height="50" rx="6" fill="#0f172a" stroke="#334155" />
+      <text x="12" y="326" font-weight="700" fill="#38bdf8">2. Resultant Load on Gudgeon Pin (F<tspan font-size="10">Q</tspan>):</text>
+      <text x="12" y="344" fill="#f8fafc">
+        F<tspan font-size="10">Q</tspan> = F / cos φ = 2256 / cos(4.71°) = <tspan font-weight="800" fill="#4ade80" font-size="14">2264 N</tspan> (along con-rod)
+      </text>
+
+      <!-- Answer 3 -->
+      <rect x="0" y="364" width="500" height="50" rx="6" fill="#0f172a" stroke="#334155" />
+      <text x="12" y="384" font-weight="700" fill="#38bdf8">3. Thrust on Cylinder Walls (F<tspan font-size="10">N</tspan>):</text>
+      <text x="12" y="402" fill="#f8fafc">
+        F<tspan font-size="10">N</tspan> = F × tan φ = 2256 × tan(4.71°) = <tspan font-weight="800" fill="#4ade80" font-size="14">186 N</tspan>
+      </text>
+
+      <!-- Answer 4 -->
+      <rect x="0" y="422" width="500" height="72" rx="6" fill="#0f172a" stroke="#334155" />
+      <text x="12" y="442" font-weight="700" fill="#38bdf8">4. Reversal Speed (N'):</text>
+      <text x="12" y="460" fill="#cbd5e1" font-size="12">
+        Load reverses when F<tspan font-size="9">i</tspan> = F<tspan font-size="9">g</tspan> + W = 5508.8 N
+      </text>
+      <text x="12" y="480" fill="#f8fafc">
+        1.1 × ω'² × 0.06 × 1.1235 = 5508.8 ⇒ ω' = 272.57 rad/s ⇒ <tspan font-weight="800" fill="#4ade80" font-size="14">N' = 2603 r.p.m.</tspan>
+      </text>
+
+    </g>
+  </g>
+</svg>

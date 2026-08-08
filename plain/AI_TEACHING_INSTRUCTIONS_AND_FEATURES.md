@@ -33,10 +33,9 @@ Whenever explaining ANY concept, command, or code snippet, you MUST strictly use
 ### 🟩 Phase 1: Foundation (Day 1 & 2) — [COMPLETED ✅]
 - [x] **Day 1: Express REST API Server** (`localhost:5000`) with CORS enabled.
 - [x] **Day 2: React UI Skeleton** (`localhost:5173`) using Vite SPA, Controlled Input, and Button (`useState`).
-- [x] **Day 2 Concepts Learned:** DOM, JSX, Virtual DOM, Array Destructuring, Event Object, Controlled Component, Complete Keyboard→Screen Flow.
 - [x] **Exam Prep:** Classical Whiteboard Code for Express Server and Controlled React Input.
 
-### 🟦 Phase 2: The Bridge & AI Engine (Day 3 & 4) — [IN PROGRESS 🚀]
+### 🟦 Phase 2: The Bridge & AI Engine (Day 3 & 4) — [NEXT STEP 🚀]
 - [ ] **Day 3: Frontend Meets Backend (API Bridge):**
   - [ ] Connect React button click to Express backend endpoint using `fetch()` API and Promises.
   - [ ] Display server response dynamically in React UI.
@@ -53,6 +52,16 @@ Whenever explaining ANY concept, command, or code snippet, you MUST strictly use
 - [ ] **Day 6: Pro Features & Theme Toggle:**
   - [ ] **Light / Dark Mode Toggle 🌙:** Add a theme switch button that turns the entire UI into Dark Mode.
   - [ ] **Interview Core Concepts:** Virtual DOM, Fibre, Reconciliation, and CORS deep dive.
+
+### 🟥 Phase 5: Future Scope (Advanced SDE Features)
+- [ ] **Dual Rendering Engine (API vs Local Mode):**
+  - [ ] Allow users to toggle between "Cloud AI Mode (Gemini)" and "Local Server Mode".
+  - [ ] Implement a Local Drawing Engine on the Node.js backend using libraries like `canvas` (npm) or child processes running Python's `matplotlib`.
+  - [ ] This demonstrates Advanced Architecture by proving that the application is decoupled and can switch compute engines dynamically!
+
+- [ ] **Agentic Self-Reflection (LLM-as-a-Judge):**
+  - [ ] Implement a 2-pass pipeline where the AI generates an SVG, and then a second AI call reviews and corrects the generated coordinates for mathematical accuracy before sending to the client.
+  - [ ] Showcases advanced Prompt Engineering and Agentic Workflows.
 
 ### 🟧 Phase 4: Internet Showcase & Placement Ready (Day 7)
 - [ ] **Day 7: Live Deployment & Portfolio:**

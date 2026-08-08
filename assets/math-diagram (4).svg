@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="100%" height="100%">
+  <rect width="440" height="400" fill="#F8FAFC" rx="12"/>
+  
+  <!-- Circle -->
+  <circle cx="260" cy="200" r="130" fill="#EBF8FF" fill-opacity="0.4" stroke="#3182CE" stroke-width="2.5"/>
+  
+  <!-- Tangent Extensions / Lines -->
+  <line x1="130" y1="330" x2="320" y2="330" stroke="#E53E3E" stroke-width="2.5"/>
+  <line x1="130" y1="330" x2="130" y2="140" stroke="#E53E3E" stroke-width="2.5"/>
+  
+  <!-- Radii -->
+  <line x1="260" y1="200" x2="260" y2="330" stroke="#4A5568" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="260" y1="200" x2="130" y2="200" stroke="#4A5568" stroke-width="2" stroke-dasharray="6,4"/>
+  
+  <!-- Right Angle Markers -->
+  <!-- At P (130, 330) -->
+  <polyline points="145,330 145,315 130,315" fill="none" stroke="#DD6B20" stroke-width="2"/>
+  
+  <!-- At A (260, 330) -->
+  <polyline points="245,330 245,315 260,315" fill="none" stroke="#4A5568" stroke-width="1.8"/>
+  
+  <!-- At B (130, 200) -->
+  <polyline points="130,215 145,215 145,200" fill="none" stroke="#4A5568" stroke-width="1.8"/>
+  
+  <!-- Vertices / Points -->
+  <circle cx="130" cy="330" r="4.5" fill="#E53E3E"/>
+  <circle cx="260" cy="330" r="4.5" fill="#2D3748"/>
+  <circle cx="130" cy="200" r="4.5" fill="#2D3748"/>
+  <circle cx="260" cy="200" r="4.5" fill="#3182CE"/>
+  
+  <!-- Vertex Labels -->
+  <text x="110" y="352" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#2D3748">P</text>
+  <text x="260" y="358" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#2D3748" text-anchor="middle">A</text>
+  <text x="108" y="205" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#2D3748" text-anchor="end">B</text>
+  <text x="275" y="192" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#3182CE">O</text>
+  
+  <!-- Value Labels -->
+  <!-- Tangent PA = 5 cm -->
+  <text x="195" y="352" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#E53E3E" text-anchor="middle">5 cm</text>
+  
+  <!-- Tangent PB = 5 cm -->
+  <text x="98" y="270" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#E53E3E" text-anchor="end">5 cm</text>
+  
+  <!-- Radius OA = r -->
+  <text x="272" y="270" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#2B6CB0">r = ?</text>
+  
+  <!-- Radius OB = r -->
+  <text x="195" y="188" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#2B6CB0" text-anchor="middle">r = ?</text>
+</svg>

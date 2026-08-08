@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5; rx: 12px; }
+      .circle { fill: #f1f5f9; stroke: #475569; stroke-width: 2.5; }
+      .triangle { fill: #e0f2fe; fill-opacity: 0.5; }
+      .radius { stroke: #0284c7; stroke-width: 2; stroke-dasharray: 5 4; }
+      .chord { stroke: #0f172a; stroke-width: 3; stroke-linecap: round; }
+      .tangent { stroke: #dc2626; stroke-width: 2.5; stroke-linecap: round; }
+      .perp-mark { fill: none; stroke: #dc2626; stroke-width: 1.5; }
+      .arc-center { fill: #bae6fd; fill-opacity: 0.6; stroke: #0284c7; stroke-width: 1.5; }
+      .arc-triangle { fill: #fef08a; fill-opacity: 0.6; stroke: #ca8a04; stroke-width: 1.5; }
+      .arc-tangent { fill: #fbcfe8; fill-opacity: 0.6; stroke: #db2777; stroke-width: 1.5; }
+      .point { fill: #0f172a; }
+      .point-tangent { fill: #dc2626; }
+      .label { font-family: system-ui, -apple-system, sans-serif; font-size: 15px; font-weight: 600; fill: #1e293b; }
+      .label-sub { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 500; fill: #64748b; }
+      .title { font-family: system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .math-text { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; fill: #334155; }
+      .highlight { font-weight: 700; fill: #db2777; }
+      .highlight-yellow { font-weight: 700; fill: #ca8a04; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="420" class="bg" />
+
+  <!-- Main Visual Panel -->
+  <rect x="20" y="20" width="370" height="380" class="card" />
+
+  <!-- Triangle Fill inside Circle -->
+  <polygon points="200,160 129.3,244.3 270.7,244.3" class="triangle" />
+
+  <!-- Circle -->
+  <circle cx="200" cy="160" r="110" class="circle" />
+
+  <!-- Angle Arcs -->
+  <!-- Center Angle Arc POQ (80 deg) -->
+  <path d="M 200 160 L 180.7 183.0 A 30 30 0 0 0 219.3 183.0 Z" class="arc-center" />
+
+  <!-- Triangle Angle at P Arc OPQ (50 deg) -->
+  <path d="M 129.3,244.3 L 148.6,221.3 A 30 30 0 0 1 159.3,244.3 Z" class="arc-triangle" />
+
+  <!-- Tangent-Chord Angle at P Arc QPT (40 deg) -->
+  <path d="M 129.3,244.3 L 159.3,244.3 A 30 30 0 0 1 152.3,263.6 Z" class="arc-tangent" />
+
+  <!-- Radii OP and OQ -->
+  <line x1="200" y1="160" x2="129.3" y2="244.3" class="radius" />
+  <line x1="200" y1="160" x2="270.7" y2="244.3" class="radius" />
+
+  <!-- Chord PQ -->
+  <line x1="129.3" y1="244.3" x2="270.7" y2="244.3" class="chord" />
+
+  <!-- Tangent Line ST -->
+  <line x1="83.3" y1="205.7" x2="221.3" y2="321.6" class="tangent" />
+
+  <!-- Right Angle Mark (OP perpendicular to ST) -->
+  <path d="M 137.0,235.1 L 146.2,242.8 L 138.5,252.0" class="perp-mark" />
+
+  <!-- Points -->
+  <circle cx="200" cy="160" r="4.5" class="point" />
+  <circle cx="129.3" cy="244.3" r="4.5" class="point-tangent" />
+  <circle cx="270.7" cy="244.3" r="4.5" class="point" />
+
+  <!-- Labels for Geometry -->
+  <text x="200" y="145" text-anchor="middle" class="label">O</text>
+  <text x="112" y="248" text-anchor="end" class="label">P</text>
+  <text x="288" y="248" text-anchor="start" class="label">Q</text>
+  <text x="75" y="202" text-anchor="end" class="label" fill="#dc2626">S</text>
+  <text x="232" y="332" text-anchor="start" class="label" fill="#dc2626">T</text>
+
+  <!-- Angle Value Labels on Diagram -->
+  <text x="200" y="202" text-anchor="middle" class="label-sub" fill="#0369a1">80°</text>
+  <text x="170" y="238" text-anchor="middle" class="label-sub" fill="#a16207">50°</text>
+  <text x="168" y="268" text-anchor="middle" class="label-sub" font-weight="700" fill="#db2777">x = 40°</text>
+
+  <!-- Side Panel: Step-by-Step Proof/Calculation -->
+  <rect x="405" y="20" width="255" height="380" class="card" />
+  <text x="425" y="50" class="title">Angle Calculation</text>
+  <line x1="425" y1="62" x2="635" y2="62" stroke="#f1f5f9" stroke-width="2" />
+
+  <!-- Step 1 -->
+  <text x="425" y="88" class="math-text" font-weight="600">1. Isosceles Triangle △OPQ:</text>
+  <text x="440" y="110" class="math-text">OP = OQ <tspan class="label-sub">(radii of circle)</tspan></text>
+  <text x="440" y="130" class="math-text">∠OPQ = ∠OQP</text>
+
+  <!-- Step 2 -->
+  <text x="425" y="165" class="math-text" font-weight="600">2. Triangle Angle Sum (180°):</text>
+  <text x="440" y="187" class="math-text">∠POQ + 2(∠OPQ) = 180°</text>
+  <text x="440" y="207" class="math-text">80° + 2(∠OPQ) = 180°</text>
+  <text x="440" y="227" class="math-text">∠OPQ = <tspan class="highlight-yellow">50°</tspan></text>
+
+  <!-- Step 3 -->
+  <text x="425" y="262" class="math-text" font-weight="600">3. Radius ⊥ Tangent Line:</text>
+  <text x="440" y="284" class="math-text">∠OPT = 90°</text>
+
+  <!-- Step 4 -->
+  <text x="425" y="319" class="math-text" font-weight="600">4. Tangent-Chord Angle (x):</text>
+  <text x="440" y="341" class="math-text">x = ∠OPT − ∠OPQ</text>
+  <text x="440" y="363" class="math-text">x = 90° − 50° = <tspan class="highlight">40°</tspan></text>
+</svg>

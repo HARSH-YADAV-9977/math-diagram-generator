@@ -1,4 +1,4 @@
-﻿# Math Diagram Generator — Revision Notes
+# Math Diagram Generator — Revision Notes
 > Language: Hinglish | Format: Concept → Flow → Memory → Why → Interview
 > Last Updated: Day 2 Complete ✅
 
@@ -605,3 +605,11 @@ React: "Draw a triangle"
 ```
 
 Concepts aayenge: fetch, async/await, Promise, try/catch, req.body, res.json()
+
+---
+
+# CURRENT STATUS & NEXT STEPS (Saved before Logout)
+- **GitHub Push:** `math-diagram-generator` repo is successfully created and code is pushed! ✅
+- **Gemini API:** API Key generated and safely stored in `backend/.env`. ✅
+- **Backend Setup:** `@google/generative-ai` installed. `index.js` updated with Gemini logic. ✅
+- **Next Immediate Step on Login:** Open `backend/index.js`, change the model string from `gemini-1.5-flash` to `gemini-2.0-flash` (or `gemini-pro`) to fix the Google 404 error, and test the diagram generation! 🚀
