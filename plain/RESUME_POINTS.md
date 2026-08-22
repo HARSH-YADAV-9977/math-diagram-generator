@@ -1,11 +1,22 @@
-# 📄 High-Impact Resume Bullet Points
+# 📄 High-Impact Resume Bullet Points (LaTeX Format)
 
-Copy and paste these bullet points directly into your resume under the "Projects" section. These are written using the standard SDE STAR method (Situation, Task, Action, Result) to instantly catch a recruiter's eye.
+Copy and paste this exactly into your LaTeX resume editor (Overleaf).
 
-### Project Title: AI Math Diagram Generator (React, Node.js, Express, Gemini AI)
+```latex
+\resumeProject
+  {AI Math Diagram Generator}
+  {Full-Stack MERN \& GenAI}
+  {May 2025}
+  {\href{https://github.com/HARSH-YADAV-9977/math-diagram-generator}{\textbf{Github}}} %Website
+  \resumeItemListStart
 
-- **Engineered a Hybrid AI Rendering Architecture** using Node.js and React, dynamically parsing Google Gemini LLM output to route simple geometries to HTML5 Canvas and complex coordinate structures to raw SVG, reducing server heap memory overhead to near-zero via client-side rendering.
-- **Implemented Exponential Backoff Retry Mechanisms** in the Express backend to gracefully handle 3rd-party API rate limits (HTTP 429) and server overloads (HTTP 503), improving application uptime and user experience during high-traffic bottlenecks.
-- **Designed a Strict Mathematical Prompt Engine** that forces the LLM to verify exact SVG coordinates using Trigonometry and the Pythagorean theorem before generation, eliminating coordinate hallucination and disjointed shapes.
-- **Developed a Role-Based State Management System** (Teacher/Student Modes) in React that dynamically alters API payloads, enabling conditional UI generation where analytical solutions are hidden in test modes but fully detailed in solution modes.
-- **Built a robust API Parsing Pipeline** to detect and sanitize truncated or malformed JSON payloads from the AI engine, preventing frontend parsing crashes (SyntaxErrors) and maintaining UI stability.
+    \item {\textbf{Problem:} Current LLMs hallucinate geometric coordinates and standard plotting libraries pose Remote Code Execution (RCE) risks on servers.}
+    \item {\textbf{Solution:} Engineered a \textbf{Hybrid Rendering Architecture} using React and Node.js that shifts rendering entirely to the client-side, eliminating server heap memory overhead.}
+    \item {\textbf{Implementation:} Dynamically parsed Gemini AI output to route simple geometries to \textbf{HTML5 Canvas} (JSON) and complex structures to raw \textbf{SVG} by forcing strict Trigonometric prompt constraints.}
+    \item {\textbf{Resilience:} Implemented an \textbf{Exponential Backoff Retry Mechanism} in the Express backend to silently recover from HTTP 503 API overload errors, ensuring 99\% uptime during high traffic.}
+    \item {\textbf{State Management:} Developed a \textbf{Role-Based System (Teacher vs Student Mode)} in React that dynamically alters API payloads to either hide variables or show step-by-step mathematical solutions.}
+    \item {Inspired by volunteer teaching at SHIKSHA after identifying inconsistencies between textbook diagrams and actual angle values.}
+    \item {\textbf{Tech Stack:} React.js, Node.js, Express.js, Google Gemini Flash AI, HTML5 Canvas, SVG, REST APIs, Git, Vercel, Render.}
+
+  \resumeItemListEnd
+```

@@ -121,7 +121,7 @@
 //    WHY async/await?
 //    Gemini API internet par request bhejti hai (time lagta hai).
 //    Bina await ke code aage badh jayega aur result blank aayega.
-   
+
 //    TECHNICAL FLOW:
 //    React → POST /api/generate → Gemini API → SVG Result → React
 // ========================================== */
@@ -135,7 +135,7 @@
 //         const prompt = `
 //             You are a math diagram generator. 
 //             The user asked: "${question}"
-            
+
 //             Generate a clean, scalable SVG diagram for this math problem.
 //             Rules:
 //             1. ONLY return the raw SVG code. No markdown, no HTML, no explanations.
@@ -146,10 +146,10 @@
 //         // Gemini se answer maango (Network call)
 //            console.log("Gemini se diagram mang rahe hain... wait!");
 //         const result = await model.generateContent(prompt);
-        
+
 //         // Gemini ka answer text format me nikalo
 //         let aiResponse = result.response.text();
-        
+
 //                 /* 4. Cleanup (Safety Check)
 //            Agar Gemini galti se markdown (```svg) laga de, toh usko hatana
 //            warna browser usko image nahi manega.
@@ -196,7 +196,8 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const app = express();
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model:  "gemini-flash-latest" }); // Fast and smart model
+const model = genAI.getGenerativeModel({ model: "gemini-3.6-flash" });
+ // Fast and smart model
 
 app.use(cors());
 app.use(express.json());
@@ -209,9 +210,9 @@ app.post("/api/generate", async (req, res) => {
     try {
         const question = req.body.question;
         const mode = req.body.mode || "student"; // Default to student
-        
+
         console.log(`React ne bheja: [${mode.toUpperCase()} MODE]`, question);
-        
+
         let modeInstruction = "";
         if (mode === "teacher") {
             modeInstruction = `
@@ -260,15 +261,17 @@ app.post("/api/generate", async (req, res) => {
                 2. ViewBox: Add +50px padding to the SVG viewBox so titles/borders are NEVER cut off.
                 3. Centerlines: Use Chain Lines (long dash, short dash) for axis lines.
                 4. Hidden Lines: Use Dashed Lines for components hidden inside other materials.
+                5. Anti-Overlapping (CRITICAL): Text labels MUST NEVER overlap with lines. Use 'dx' and 'dy' SVG attributes to gently push text labels away from their exact geometric points. ALWAYS apply a white halo shield to ALL <text> tags so lines behind them become invisible. Example format: <text x="10" y="10" paint-order="stroke" stroke="white" stroke-width="4px" fill="black">A</text>
+
             ${modeInstruction}
         `;
-        
+
         // 🚀 SDE LEVEL FEATURE: AUTO-RETRY LOGIC (Exponential Backoff)
         // Agar Google ka server busy (503) ho gaya, toh app crash hone ki jagah 
         // 3 baar khud try karega bina user ko bataye!
         const MAX_RETRIES = 3;
         let aiResponse = "";
-        
+
         for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
             try {
                 console.log(`Gemini API Call (Attempt ${attempt}/3)... wait!`);
@@ -284,10 +287,10 @@ app.post("/api/generate", async (req, res) => {
                 await new Promise(resolve => setTimeout(resolve, 2000)); // 2 sec delay
             }
         }
-        
+
         // 🧹 Cleanup markdown ticks
         aiResponse = aiResponse.replace(/```json/gi, "").replace(/```svg/gi, "").replace(/```/g, "").trim();
-        
+
         // 🛡️ SECURITY CHECK 1: Detect Truncated JSON (Aadha Pizza)
         if (aiResponse.startsWith("{") && !aiResponse.endsWith("}")) {
             return res.json({
@@ -303,10 +306,10 @@ app.post("/api/generate", async (req, res) => {
                 // Gemini kabhi kabhi string ke andar real newlines (Enter key) daal deta hai, 
                 // jisse frontend ka JSON.parse fail ho jata hai. Hum unhe escape kar denge.
                 let cleanJsonStr = aiResponse.replace(/\n/g, "\\n").replace(/\r/g, "");
-                
+
                 // Ek baar verify kar lete hain ki ab ye parse ho raha hai ya nahi
-                JSON.parse(cleanJsonStr); 
-                
+                JSON.parse(cleanJsonStr);
+
                 // Agar pass ho gaya, toh ab frontend ko yahi clean string bhejenge
                 aiResponse = cleanJsonStr;
             } catch (err) {
@@ -317,12 +320,13 @@ app.post("/api/generate", async (req, res) => {
         console.log("Gemini ne Answer bana diya! React ko bhej rahe hain..");
         res.json({
             success: true,
-            message: aiResponse 
+            message: aiResponse
         });
     } catch (error) {
         console.error("Error with Gemini:", error);
         // Extract real error message from Google
         const realError = error.message ? error.message.substring(0, 100) : "Unknown Server Error";
+
         res.json({
             success: false,
             message: `<p style='color:#dc2626; background: #fee2e2; padding: 10px; border-radius: 8px;'>⚠️ API Error: ${realError}...</p>`
