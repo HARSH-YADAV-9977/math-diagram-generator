@@ -196,7 +196,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 const app = express();
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-3.6-flash" });
+const model = genAI.getGenerativeModel({ model: "gemini-flash-lite-latest" });
  // Fast and smart model
 
 app.use(cors());
