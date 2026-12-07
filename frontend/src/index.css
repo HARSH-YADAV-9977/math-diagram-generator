@@ -54,6 +54,12 @@ body {
   margin: 0;
 }
 
+.solution-math-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 #root {
   width: 1126px;
   max-width: 100%;
